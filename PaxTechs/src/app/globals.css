@@ -1,0 +1,331 @@
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+
+/* 
+ * ==========================================
+ * GLOBAL LIGHT AND DARK THEME DEFINITIONS
+ * ==========================================
+ * These CSS Custom Properties map directly to the variables in 'src/color/colors.js'.
+ * Toggle the '.dark' class on the <html> element to swap colors dynamically.
+ */
+
+:root {
+  /* --- LIGHT MODE PALETTE --- */
+  
+  /* Primary Brand colors (Electric Blue) */
+  --primary: #0080ff;
+  --primary-hover: #0066cc;
+  --primary-light: #e6f2ff;
+  --primary-dark: #004aa6;
+  
+  /* Secondary Brand colors (Slate) */
+  --secondary: #0f172a;
+  --secondary-hover: #1e293b;
+  --secondary-light: #334155;
+  
+  /* UI Layout Backgrounds */
+  --background: #ffffff;
+  --background-alt: #f4f8fc;
+  --background-card: #ffffff;
+  
+  /* Typography Text colors */
+  --text-main: #111827;       /* Headings, titles */
+  --text-desc: #4b5563;       /* Standard body paragraphs */
+  --text-muted: #9ca3af;      /* Placeholders, metadata details */
+  --text-white: #ffffff;      /* Static white text on dark panels */
+  
+  /* Borders and Dividers */
+  --border: #e5e7eb;          /* Cards & boxes outline */
+  --border-light: #f1f5f9;    /* Thin layout borders */
+}
+
+.dark {
+  /* --- DARK MODE OVERRIDES --- */
+  
+  /* Primary Brand colors (Adjusted for high dark-mode contrast) */
+  --primary: #0080ff;
+  --primary-hover: #1a8cff;
+  --primary-light: #00264d;
+  --primary-dark: #80bfff;
+  
+  /* Secondary Brand colors (Inverted for light-on-dark contrast) */
+  --secondary: #f8fafc;
+  --secondary-hover: #e2e8f0;
+  --secondary-light: #94a3b8;
+  
+  /* UI Layout Backgrounds */
+  --background: #090d16;      /* High-quality deep dark navy background */
+  --background-alt: #111724;  /* Slightly lighter section backgrounds */
+  --background-card: #192130; /* Contrasted dark cards */
+  
+  /* Typography Text colors */
+  --text-main: #f9fafb;       /* Bright off-white headings */
+  --text-desc: #cbd5e1;       /* Light gray body texts */
+  --text-muted: #64748b;      /* Muted text variables */
+  --text-white: #ffffff;      /* Remains pure white for high contrast */
+  
+  /* Borders and Dividers */
+  --border: #26334d;          /* Dark slate borders */
+  --border-light: #1e293b;    /* Thin dark slate dividers */
+}
+
+/* 
+ * ==========================================
+ * BASE HYBRID & UTILITY STYLES
+ * ==========================================
+ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    /* Bind background and text color to dynamic variables */
+    background-color: var(--background);
+    color: var(--text-desc);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    /* Bind titles to main text color variable */
+    color: var(--text-main);
+    font-weight: 700;
+  }
+}
+
+/* Glassmorphism utility for banners and cards */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-dark-effect {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Custom scrollbar adjustments for light and dark modes */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-alt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-light);
+}
+
+/* Infinite Auto-Scroll Carousel for Logos */
+@keyframes logo-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-logo-scroll {
+  animation: logo-scroll 25s linear infinite;
+}
+
+/* Hide scrollbars for sliders */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 
+ * ==========================================
+ * HIGH-TECH 3D GRAPHICS ANIMATIONS & UTILITIES
+ * ==========================================
+ */
+
+/* 3D Perspective Setup */
+.perspective-3d {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Grid lines overlay pattern */
+.high-tech-grid {
+  background-image: 
+    linear-gradient(rgba(0, 128, 255, 0.04) 1px, transparent 1px), 
+    linear-gradient(90deg, rgba(0, 128, 255, 0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: center;
+}
+
+/* Custom Keyframe Animations */
+@keyframes draw-path {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw-path 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping-glow {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+    box-shadow: 0 0 0 0 rgba(0, 128, 255, 0.7);
+  }
+  70% {
+    transform: scale(1.2);
+    opacity: 0;
+    box-shadow: 0 0 0 12px rgba(0, 128, 255, 0);
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+.animate-ping-glow {
+  animation: ping-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes float-medium {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float-medium {
+  animation: float-medium 4s ease-in-out infinite;
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-sweep {
+  transform-origin: bottom center;
+  animation: radar-sweep 8s linear infinite;
+}
+
+@keyframes blink-cursor {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink-cursor {
+  animation: blink-cursor 1s step-end infinite;
+}
+
+@keyframes scroll-terminal {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-scroll-terminal {
+  animation: scroll-terminal 10s ease-in-out infinite;
+}
+
+@keyframes grow-bar {
+  0%, 100% {
+    width: 60%;
+  }
+  50% {
+    width: 92%;
+  }
+}
+
+.animate-grow-bar {
+  animation: grow-bar 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Float variations for tech logos */
+@keyframes float-1 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+@keyframes float-2 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(-2deg); }
+}
+@keyframes float-3 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+@keyframes float-4 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-1.2deg); }
+}
+
+.animate-float-1 { animation: float-1 4.5s ease-in-out infinite; }
+.animate-float-2 { animation: float-2 5.5s ease-in-out infinite; }
+.animate-float-3 { animation: float-3 6.5s ease-in-out infinite; }
+.animate-float-4 { animation: float-4 7.5s ease-in-out infinite; }
