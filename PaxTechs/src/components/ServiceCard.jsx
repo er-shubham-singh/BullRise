@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ServiceGraphic } from './ServiceGraphic';
@@ -10,6 +10,38 @@ export const ServiceCard = ({ service }) => {
   const [transformStyle, setTransformStyle] = useState('');
   const [spotlightPos, setSpotlightPos] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    // Check if the viewport is mobile/tablet (< 1024px)
+    const checkMobile = () => window.innerWidth < 1024;
+    if (!checkMobile()) return;
+
+    // Set isHovered to true on mobile so inner graphics animate automatically
+    setIsHovered(true);
+
+    // Mapped slow random phase offset so cards tilt asynchronously
+    const phaseOffset = Math.random() * Math.PI * 2;
+    let angle = phaseOffset;
+
+    const interval = setInterval(() => {
+      angle += 0.025; // Gentle oscillation speed
+      const rotateX = Math.sin(angle) * 4; // Max 4 deg tilt
+      const rotateY = Math.cos(angle) * 4; // Max 4 deg tilt
+      setTransformStyle(`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`);
+
+      // Gentle movement for the spotlight circle
+      if (cardRef.current) {
+        const rect = cardRef.current.getBoundingClientRect();
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const x = centerX + Math.cos(angle) * (centerX * 0.35);
+        const y = centerY + Math.sin(angle) * (centerY * 0.35);
+        setSpotlightPos({ x, y });
+      }
+    }, 40);
+
+    return () => clearInterval(interval);
+  }, []);
 
   const handleMouseMove = (e) => {
     const card = cardRef.current;
@@ -32,6 +64,10 @@ export const ServiceCard = ({ service }) => {
   };
   
   const handleMouseLeave = () => {
+    // On mobile, reset back to auto-run rather than flat state
+    const isMobile = window.innerWidth < 1024;
+    if (isMobile) return;
+
     setTransformStyle('perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)');
     setIsHovered(false);
   };

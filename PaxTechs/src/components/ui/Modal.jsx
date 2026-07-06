@@ -46,7 +46,7 @@ export const Modal = ({
       <div className="relative bg-background-card rounded-xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto flex flex-col z-10 border border-border animate-in fade-in-50 zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="flex justify-between items-center px-6 py-5 border-b border-border/80">
+        <div className="flex justify-between items-center px-4 sm:px-6 py-4 sm:py-5 border-b border-border/80">
           <h3 className="text-xl font-bold text-text-main leading-none">
             {title}
           </h3>
@@ -60,7 +60,7 @@ export const Modal = ({
         </div>
         
         {/* Scrollable Content */}
-        <div className="px-6 py-6 flex-1 text-text-desc">
+        <div className="p-4 sm:p-6 flex-1 text-text-desc">
           {children}
         </div>
       </div>

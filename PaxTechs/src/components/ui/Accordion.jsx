@@ -23,7 +23,7 @@ export const Accordion = ({ items }) => {
           >
             <button
               onClick={() => toggleItem(index)}
-              className="w-full flex justify-between items-center px-6 py-5 text-left font-semibold text-text-main hover:bg-background-alt transition-colors duration-150 focus:outline-none"
+              className="w-full flex justify-between items-center px-4 sm:px-6 py-4 sm:py-5 text-left font-semibold text-text-main hover:bg-background-alt transition-colors duration-150 focus:outline-none"
             >
               <span>{item.question}</span>
               <ChevronDown
@@ -37,7 +37,7 @@ export const Accordion = ({ items }) => {
                 isOpen ? 'max-h-[500px] border-t border-border/60' : 'max-h-0'
               }`}
             >
-              <div className="p-6 text-text-desc leading-relaxed bg-background-card">
+              <div className="p-4 sm:p-6 text-text-desc leading-relaxed bg-background-card">
                 {item.answer}
               </div>
             </div>

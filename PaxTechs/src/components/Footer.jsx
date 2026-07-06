@@ -6,7 +6,7 @@ export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-[#0071E6] text-white pt-16 pb-56 overflow-hidden">
+    <footer className="relative bg-[#0071E6] text-white pt-12 pb-32 sm:pb-48 md:pb-56 overflow-hidden">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -18,7 +18,7 @@ export const Footer = () => {
         </div>
 
         {/* Links Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pb-12 border-b border-white/10">
           
           {/* Column 1: Company */}
           <div>
@@ -88,8 +88,8 @@ export const Footer = () => {
       </div>
 
       {/* Watermark brand name shown in giant letters across the background */}
-      <div className="absolute bottom-[25px] left-0 right-0 w-full flex justify-center pointer-events-none select-none h-auto opacity-10">
-        <h2 className="text-[120px] md:text-[220px] font-bold text-[red] tracking-widest leading-none select-none uppercase">
+      <div className="absolute bottom-[25px] left-0 right-0 w-full flex justify-center pointer-events-none select-none h-auto opacity-[0.04]">
+        <h2 className="text-[70px] sm:text-[120px] md:text-[220px] font-bold text-white tracking-widest leading-none select-none uppercase">
           {siteConfig.logoText} 
         </h2>
       </div>

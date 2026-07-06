@@ -2,11 +2,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Clock, User, ArrowRight } from 'lucide-react';
 import { ALL_BLOGS } from '@/config/defaultBlogs';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
 async function getBlogBySlug(slug) {
-  // 1. Try to fetch from backend database API
   try {
     const res = await fetch(`${API_BASE}/blogs/slug/${encodeURIComponent(slug)}`, {
       next: { revalidate: 60 }
@@ -22,7 +22,6 @@ async function getBlogBySlug(slug) {
     console.error('Failed to load blog article from API, will check local default blogs:', error);
   }
 
-  // 2. Fall back to checking local default blogs dataset
   const localBlog = ALL_BLOGS.find((b) => b.slug === slug);
   return localBlog || null;
 }
@@ -30,7 +29,6 @@ async function getBlogBySlug(slug) {
 async function getRelatedBlogs(blog) {
   if (!blog?.category) return [];
 
-  // 1. Try to fetch from backend database API
   try {
     const res = await fetch(`${API_BASE}/blogs?type=paxtechs&status=published&category=${encodeURIComponent(blog.category)}`, {
       next: { revalidate: 60 }
@@ -47,7 +45,6 @@ async function getRelatedBlogs(blog) {
     console.error('Failed to load related blogs from API, will check local default blogs:', error);
   }
 
-  // 2. Fall back to local default blogs dataset
   const localRelated = ALL_BLOGS.filter(
     (b) => b.category === blog.category && b.slug !== blog.slug
   );
@@ -56,7 +53,6 @@ async function getRelatedBlogs(blog) {
     return localRelated.slice(0, 3);
   }
 
-  // General fallback to other posts if category matches are dry
   const fallbackRelated = ALL_BLOGS.filter((b) => b.slug !== blog.slug);
   return fallbackRelated.slice(0, 3);
 }
@@ -73,16 +69,16 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: blog.metaTitle || blog.title || 'PaxTechs Blog',
+    title: `${blog.metaTitle || blog.title} | PaxTechs Blog`,
     description: blog.metaDescription || blog.excerpt || 'Read more from PaxTechs.',
     keywords: blog.metaKeywords || ['PaxTechs', blog.category, 'technology blog'].join(', '),
     alternates: {
-      canonical: `/blogs/${blog.slug}`
+      canonical: `https://paxtechs.com/blogs/${blog.slug}`
     },
     openGraph: {
       title: blog.metaTitle || blog.title,
       description: blog.metaDescription || blog.excerpt,
-      images: blog.image ? [{ url: blog.image }] : []
+      images: blog.image ? [{ url: blog.image }] : ["https://paxtechs.com/images/og_image.png"]
     }
   };
 }
@@ -92,11 +88,10 @@ const parseHeadingsAndInsertIds = (htmlContent) => {
   if (!htmlContent) return { headings, contentWithIds: "" };
   
   let index = 0;
-  // Replace <h2>Text</h2> with <h2 id="heading-slug-index">Text</h2>
   const contentWithIds = htmlContent.replace(/<h2>(.*?)<\/h2>/g, (match, title) => {
     const cleanId = title
       .toLowerCase()
-      .replace(/<[^>]*>/g, '') // Strip HTML tags inside title if any
+      .replace(/<[^>]*>/g, '')
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)/g, '');
     const id = `sec-${cleanId}-${index++}`;
@@ -117,27 +112,48 @@ export default async function BlogDetailPage({ params }) {
 
   const relatedBlogs = await getRelatedBlogs(blog);
   
-  // Format dates
   const displayDate = blog.createdAt 
     ? new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
     : (blog.date || 'Recently Published');
 
-  // Format author
   const authorName = blog.authorName || (blog.author && blog.author.name) || "Admin";
   const authorRole = (blog.author && blog.author.role) || "Contributor";
   const authorAvatar = (blog.author && blog.author.avatar) || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150&q=80";
 
-  // Parse HTML content to extract <h2> headings for Table of Contents
   const { headings, contentWithIds } = parseHeadingsAndInsertIds(blog.content);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": blog.title,
+    "image": blog.image ? [blog.image] : ["https://paxtechs.com/images/og_image.png"],
+    "datePublished": blog.createdAt || new Date("2026-06-30").toISOString(),
+    "dateModified": blog.updatedAt || blog.createdAt || new Date("2026-06-30").toISOString(),
+    "author": [{
+      "@type": "Person",
+      "name": authorName
+    }],
+    "publisher": {
+      "@type": "Organization",
+      "name": "PaxTechs",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://paxtechs.com/images/logo.png"
+      }
+    },
+    "description": blog.excerpt || blog.metaDescription
+  };
 
   return (
     <div className="min-h-screen bg-background text-text-main relative overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       
-      {/* Background glow visuals */}
       <div className="absolute top-0 right-1/4 w-[600px] h-[600px] rounded-full bg-primary/5 blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 left-10 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
 
-      {/* Local custom styling for rich text rendering */}
       <style dangerouslySetInnerHTML={{ __html: `
         .blog-content-body h2 {
           font-size: 1.5rem;
@@ -194,11 +210,11 @@ export default async function BlogDetailPage({ params }) {
         }
       ` }} />
 
-      {/* Main post container */}
-      <section className="relative pt-24 sm:pt-28 lg:pt-32 pb-10 md:pb-20">
+      <Breadcrumbs />
+
+      <section className="relative pt-6 pb-10 md:pb-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           
-          {/* Back Nav Link */}
           <Link 
             href="/blogs" 
             className="inline-flex items-center gap-2 text-xs font-bold text-primary hover:underline mb-8 group cursor-pointer"
@@ -207,7 +223,6 @@ export default async function BlogDetailPage({ params }) {
             Back to Insights
           </Link>
 
-          {/* Heading metadata */}
           <div className="max-w-3xl text-left mb-10">
             <div className="mb-4 flex items-center gap-3 text-[10px] font-bold uppercase tracking-widest text-primary">
               <span>{blog.category || 'Technology'}</span>
@@ -219,7 +234,6 @@ export default async function BlogDetailPage({ params }) {
               {blog.title}
             </h1>
 
-            {/* Author card row */}
             <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-text-desc pt-6 border-t border-border/40">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-full border border-border/60 overflow-hidden shrink-0 bg-background-alt">
@@ -238,17 +252,13 @@ export default async function BlogDetailPage({ params }) {
             </div>
           </div>
 
-          {/* Cover image banner */}
           {blog.image ? (
             <div className="overflow-hidden rounded-[28px] md:rounded-[36px] border border-border/60 bg-background-card h-[320px] sm:h-[450px] w-full mb-16 shadow-md">
               <img src={blog.image} alt={blog.title} className="h-full w-full object-cover" />
             </div>
           ) : null}
 
-          {/* Splitted contents (NewsCatcher inspired style) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start relative text-left">
-            
-            {/* Left: Sticky Table of Contents (Hidden on mobile) */}
             <aside className="lg:col-span-3 sticky top-[130px] hidden lg:block border-l border-border/60 pl-6 py-1">
               <h4 className="text-[10px] font-mono font-bold tracking-widest text-text-muted uppercase mb-4">
                 Table of Contents
@@ -270,17 +280,14 @@ export default async function BlogDetailPage({ params }) {
               </nav>
             </aside>
 
-            {/* Right: Rich Text Content Body */}
             <div className="lg:col-span-9 bg-background-card/45 border border-border/40 rounded-[32px] p-6 sm:p-10 lg:p-12 shadow-sm">
               <article 
                 className="blog-content-body"
                 dangerouslySetInnerHTML={{ __html: contentWithIds || '<p>No content available.</p>' }}
               />
             </div>
-
           </div>
 
-          {/* Related blog posts section at the bottom */}
           {relatedBlogs.length > 0 ? (
             <div className="mt-12 md:mt-24 pt-8 md:pt-16 border-t border-border/40 text-left">
               <h2 className="text-2xl font-black text-text-main mb-8">
@@ -298,7 +305,6 @@ export default async function BlogDetailPage({ params }) {
                       key={idx}
                       className="group bg-background-card border border-border/60 rounded-[24px] overflow-hidden hover:border-primary/30 hover:shadow-xl transition-all duration-500 flex flex-col justify-between h-full relative"
                     >
-                      {/* Related Image */}
                       {item.image && (
                         <div className="relative h-44 w-full overflow-hidden shrink-0">
                           <img src={item.image} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -308,7 +314,6 @@ export default async function BlogDetailPage({ params }) {
                         </div>
                       )}
 
-                      {/* Related Details */}
                       <div className="p-5 flex flex-col justify-between flex-grow">
                         <div className="mb-4">
                           <span className="text-[8px] font-bold text-primary uppercase tracking-widest block mb-2">{item.category}</span>
@@ -318,7 +323,6 @@ export default async function BlogDetailPage({ params }) {
                           <p className="mt-2 text-xs text-text-desc line-clamp-2 leading-relaxed">{item.excerpt}</p>
                         </div>
 
-                        {/* Related Card Footer */}
                         <div className="pt-3 border-t border-border/40 flex justify-between items-center mt-auto">
                           <div className="flex items-center gap-2">
                             <div className="w-6 h-6 rounded-full border border-border/60 overflow-hidden bg-background-alt shrink-0">
