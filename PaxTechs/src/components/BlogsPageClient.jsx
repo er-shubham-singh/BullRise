@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import api from '@/config/api';
+import { ALL_BLOGS } from '@/config/defaultBlogs';
 
 const formatBlog = (blog) => {
   if (blog.author && typeof blog.author === "object") {
@@ -47,7 +48,11 @@ const CATEGORIES = [
 ];
 
 export default function BlogsPageClient({ initialBlogs }) {
-  const [blogsList, setBlogsList] = useState(initialBlogs);
+  const [blogsList, setBlogsList] = useState(
+    initialBlogs && initialBlogs.length > 0 
+      ? initialBlogs 
+      : ALL_BLOGS.filter(b => b.type === "paxtechs")
+  );
   const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
 
@@ -57,9 +62,14 @@ export default function BlogsPageClient({ initialBlogs }) {
         const res = await api.get("/blogs?type=paxtechs&status=published");
         if (res.data?.success && res.data.blogs?.length > 0) {
           setBlogsList(res.data.blogs);
+        } else {
+          const localBlogs = ALL_BLOGS.filter(b => b.type === "paxtechs");
+          setBlogsList(localBlogs);
         }
       } catch (err) {
         console.error("Failed to load backend blogs, falling back to local dataset:", err);
+        const localBlogs = ALL_BLOGS.filter(b => b.type === "paxtechs");
+        setBlogsList(localBlogs);
       }
     };
     loadBlogs();
