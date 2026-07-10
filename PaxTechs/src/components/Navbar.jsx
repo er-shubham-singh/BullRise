@@ -223,7 +223,7 @@ export const Navbar = () => {
             </div>
   
             {/* Drawer Links */}
-            <div className="flex-grow px-4 py-6 overflow-y-auto space-y-3">
+            <div className="flex-grow px-4 py-6 overflow-y-auto scrollbar-none space-y-3">
               <Link
                 href="/about"
                 onClick={() => setIsOpen(false)}

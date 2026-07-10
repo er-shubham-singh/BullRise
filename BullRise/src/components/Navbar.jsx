@@ -270,7 +270,7 @@ export const Navbar = () => {
           
           {/* Side Drawer */}
           <div
-            className="fixed inset-y-0 left-0 w-[300px] max-w-[85vw] bg-background-card z-50 md:hidden shadow-2xl border-r border-border flex flex-col h-screen"
+            className="fixed inset-y-0 left-0 w-[300px] max-w-[85vw] bg-background-card z-50 md:hidden shadow-2xl border-r border-border flex flex-col h-[100dvh]"
             style={{ animation: 'slideInFromLeft 0.3s ease forwards' }}
           >
             {/* Drawer Header */}
@@ -293,7 +293,7 @@ export const Navbar = () => {
             </div>
 
             {/* Drawer Links */}
-            <div className="flex-grow px-4 py-6 overflow-y-auto space-y-2">
+            <div className="flex-grow px-4 py-6 overflow-y-auto scrollbar-none space-y-2">
               {siteConfig.nav.map((link) => {
                 const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
                 return (
@@ -313,114 +313,121 @@ export const Navbar = () => {
               })}
 
               {/* Authentication Links for Mobile */}
-              <div className="border-t border-border pt-4 mt-4 space-y-2">
-                {user ? (
-                  <>
-                    {/* User Mini Profile */}
-                    <Link 
-                      href="/profile" 
-                      onClick={() => setIsOpen(false)}
-                      className="flex items-center gap-3 px-4 py-3 rounded-xl bg-background-alt/50 hover:bg-background-alt border border-border/35 transition-all mb-4"
-                    >
-                      {user.profileImage ? (
-                        <img 
-                          src={user.profileImage} 
-                          alt={user.firstName}
-                          className="w-10 h-10 rounded-full object-cover border border-primary/20"
-                        />
-                      ) : (
-                        <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-base select-none uppercase">
-                          {user.firstName?.[0]}
-                        </div>
-                      )}
-                      <div className="overflow-hidden">
-                        <h4 className="text-sm font-bold text-text-main truncate leading-tight">{user.firstName} {user.lastName}</h4>
-                        <p className="text-xs text-text-muted truncate mt-0.5">{user.email}</p>
-                      </div>
-                    </Link>
-
-                    {user.isAdmin ? (
-                      <Link
-                        href="/admin"
-                        onClick={() => setIsOpen(false)}
-                        className="block px-4 py-3 rounded-lg font-bold text-base text-primary hover:bg-background-alt"
-                      >
-                        Admin Panel
-                      </Link>
+              {user && (
+                <div className="border-t border-border pt-4 mt-4 space-y-2">
+                  {/* User Mini Profile */}
+                  <Link 
+                    href="/profile" 
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center gap-3 px-4 py-3 rounded-xl bg-background-alt/50 hover:bg-background-alt border border-border/35 transition-all mb-4"
+                  >
+                    {user.profileImage ? (
+                      <img 
+                        src={user.profileImage} 
+                        alt={user.firstName}
+                        className="w-10 h-10 rounded-full object-cover border border-primary/20"
+                      />
                     ) : (
-                      <div className="space-y-1 py-2">
-                        <div className="flex justify-between items-center px-4 py-2 text-text-desc font-bold text-sm">
-                          <span>My Enrolled Courses</span>
-                          <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-black">
-                            {enrolledCourses.length}
-                          </span>
-                        </div>
-
-                        <div className="pl-4 pr-2 space-y-1 max-h-48 overflow-y-auto">
-                          {enrolledLoading ? (
-                            <div className="flex items-center gap-2 py-2 text-xs text-text-muted">
-                              <Loader2 className="w-4 h-4 text-primary animate-spin" />
-                              <span>Loading...</span>
-                            </div>
-                          ) : enrolledCourses.length === 0 ? (
-                            <div className="py-3 px-2 rounded-xl bg-background-alt/40 border border-dashed border-border/80 text-center mr-2">
-                              <BookOpen className="w-8 h-8 text-text-muted mx-auto mb-1.5 stroke-[1.5]" />
-                              <p className="text-[11px] font-bold text-text-main mb-0.5">No Courses Purchased</p>
-                              <p className="text-[10px] text-text-muted mb-2 leading-tight">Explore the catalog to start learning.</p>
-                              <Link 
-                                href="/courses" 
-                                onClick={() => setIsOpen(false)}
-                                className="inline-block text-[10px] font-bold bg-primary text-white px-2.5 py-1 rounded"
-                              >
-                                Explore Catalog
-                              </Link>
-                            </div>
-                          ) : (
-                            enrolledCourses.map((course) => (
-                              <Link
-                                key={course._id}
-                                href={`/courses/${course._id}`}
-                                onClick={() => setIsOpen(false)}
-                                className="flex items-center gap-3 p-2 rounded-lg hover:bg-background-alt transition-colors group text-left"
-                              >
-                                <div className="w-10 h-7 rounded overflow-hidden flex-shrink-0 bg-border/20">
-                                  <img
-                                    src={course.image || '/blog-placeholder.png'}
-                                    alt={course.title}
-                                    className="w-full h-full object-cover"
-                                  />
-                                </div>
-                                <span className="text-xs font-bold text-text-main group-hover:text-primary transition-colors truncate">
-                                  {course.title}
-                                </span>
-                              </Link>
-                            ))
-                          )}
-                        </div>
+                      <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-base select-none uppercase">
+                        {user.firstName?.[0]}
                       </div>
                     )}
-                    <button
-                      onClick={() => {
-                        setIsOpen(false);
-                        logout();
-                      }}
-                      className="w-full text-left block px-4 py-3 rounded-lg font-bold text-base text-red-500 hover:bg-background-alt cursor-pointer"
-                    >
-                      Sign Out
-                    </button>
-                  </>
-                ) : (
+                    <div className="overflow-hidden">
+                      <h4 className="text-sm font-bold text-text-main truncate leading-tight">{user.firstName} {user.lastName}</h4>
+                      <p className="text-xs text-text-muted truncate mt-0.5">{user.email}</p>
+                    </div>
+                  </Link>
+
+                  {!user.isAdmin && (
+                    <div className="space-y-1 py-2">
+                      <div className="flex justify-between items-center px-4 py-2 text-text-desc font-bold text-sm">
+                        <span>My Enrolled Courses</span>
+                        <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-black">
+                          {enrolledCourses.length}
+                        </span>
+                      </div>
+
+                      <div className="pl-4 pr-2 space-y-1 max-h-48 overflow-y-auto scrollbar-none">
+                        {enrolledLoading ? (
+                          <div className="flex items-center gap-2 py-2 text-xs text-text-muted">
+                            <Loader2 className="w-4 h-4 text-primary animate-spin" />
+                            <span>Loading...</span>
+                          </div>
+                        ) : enrolledCourses.length === 0 ? (
+                          <div className="py-3 px-2 rounded-xl bg-background-alt/40 border border-dashed border-border/80 text-center mr-2">
+                            <BookOpen className="w-8 h-8 text-text-muted mx-auto mb-1.5 stroke-[1.5]" />
+                            <p className="text-[11px] font-bold text-text-main mb-0.5">No Courses Purchased</p>
+                            <p className="text-[10px] text-text-muted mb-2 leading-tight">Explore the catalog to start learning.</p>
+                            <Link 
+                              href="/courses" 
+                              onClick={() => setIsOpen(false)}
+                              className="inline-block text-[10px] font-bold bg-primary text-white px-2.5 py-1 rounded"
+                            >
+                              Explore Catalog
+                            </Link>
+                          </div>
+                        ) : (
+                          enrolledCourses.map((course) => (
+                            <Link
+                              key={course._id}
+                              href={`/courses/${course._id}`}
+                              onClick={() => setIsOpen(false)}
+                              className="flex items-center gap-3 p-2 rounded-lg hover:bg-background-alt transition-colors group text-left"
+                            >
+                              <div className="w-10 h-7 rounded overflow-hidden flex-shrink-0 bg-border/20">
+                                <img
+                                  src={course.image || '/blog-placeholder.png'}
+                                  alt={course.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+                              <span className="text-xs font-bold text-text-main group-hover:text-primary transition-colors truncate">
+                                {course.title}
+                              </span>
+                            </Link>
+                          ))
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Pinned Bottom Drawer Footer */}
+            {user ? (
+              <div className="p-4 border-t border-border bg-background-card/95 backdrop-blur-md sticky bottom-0 mt-auto z-30 flex items-center justify-between gap-4">
+                <button
+                  onClick={() => {
+                    setIsOpen(false);
+                    logout();
+                  }}
+                  className="font-bold text-sm text-red-500 hover:bg-background-alt px-3 py-2 rounded-lg cursor-pointer transition-colors"
+                >
+                  Sign Out
+                </button>
+                {user.isAdmin && (
                   <Link
-                    href="/login"
+                    href="/admin"
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-3 px-4 py-3 rounded-lg font-bold text-base text-text-desc hover:bg-background-alt hover:text-primary"
+                    className="font-bold text-sm text-primary hover:bg-background-alt px-3 py-2 rounded-lg transition-colors"
                   >
-                    <User className="w-5 h-5 text-primary" />
-                    Sign In / Register
+                    Admin Panel
                   </Link>
                 )}
               </div>
-            </div>
+            ) : (
+              <div className="p-4 border-t border-border bg-background-card/95 backdrop-blur-md sticky bottom-0 mt-auto z-30">
+                <Link
+                  href="/login"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-hover text-white hover:opacity-95 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all cursor-pointer"
+                >
+                  <User className="w-4 h-4" />
+                  Sign In / Register
+                </Link>
+              </div>
+            )}
           </div>
         </>
       )}

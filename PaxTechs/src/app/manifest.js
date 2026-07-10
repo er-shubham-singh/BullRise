@@ -9,9 +9,9 @@ export default function manifest() {
     theme_color: '#0071E6',
     icons: [
       {
-        src: '/favicon.ico',
+        src: '/images/logo.png',
         sizes: 'any',
-        type: 'image/x-icon',
+        type: 'image/png',
       },
       {
         src: '/images/logo.png',

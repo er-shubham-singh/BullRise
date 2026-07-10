@@ -20,6 +20,10 @@ export const metadata = {
   description: siteConfig.description,
   keywords: ["PaxTechs", "Trading Systems", "Financial Tech", "App Development", "Web Development", "UI/UX Design"],
   authors: [{ name: "PaxTechs Team" }],
+  icons: {
+    icon: '/images/logo.png',
+    apple: '/images/logo.png',
+  },
 };
 
 export default function RootLayout({ children }) {

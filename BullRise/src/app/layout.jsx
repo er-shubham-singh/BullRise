@@ -20,6 +20,10 @@ export const metadata = {
   description: siteConfig.description,
   keywords: ["Bullrise", "Web Development", "IT Solutions", "SaaS Development", "UI/UX Design", "Tech Training"],
   authors: [{ name: "Bullrise Team" }],
+  icons: {
+    icon: '/images/logo.png',
+    apple: '/images/logo.png',
+  },
 };
 
 export default function RootLayout({ children }) {

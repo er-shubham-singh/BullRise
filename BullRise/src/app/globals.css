@@ -169,3 +169,16 @@
     opacity: 1;
   }
 }
+
+/* Hide Netlify Collaborative Toolbar/Feedback Widget */
+iframe[src*="netlify"],
+#netlify-identity-widget,
+netlify-comment-drawer,
+netlify-comment-button,
+#netlify-drawer,
+.netlify-drawer {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
