@@ -19,7 +19,7 @@ export const siteConfig = {
   
   // Navigation Menus
   nav: [
-    { label: "Company", href: "/" },
+    { label: "Company", href: "/about" },
     { label: "Services", href: "/services/website-development" },
     { label: "Courses", href: "/courses" },
     { label: "Career", href: "/career" },
