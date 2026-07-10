@@ -82,7 +82,7 @@ export default function TestimonialsPageClient() {
                 Transforming Ideas Into Digital Success
               </h2>
               <p className="text-[#454444] md:text-lg mb-8 leading-relaxed">
-                Whether you want to build a powerful web portal, deploy a scalable cloud app, or automate your trading systems, we are here to deliver success.
+                Whether you want to build a powerful web portal, deploy a scalable cloud app, or train your product teams, we are here to deliver success.
               </p>
               <Button variant="primary" onClick={() => window.dispatchEvent(new CustomEvent('open-project-modal'))}>
                 Start your project

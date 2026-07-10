@@ -293,31 +293,26 @@ export default function BlogsPageClient({ initialBlogs }) {
         )}
       </div>
 
-      <section className="py-20 bg-background border-t border-border/40">
-        <div className="max-w-5xl mx-auto px-4 text-center">
-          <div className="bg-background-card rounded-[32px] border border-border/60 p-6 sm:p-10 md:p-16 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-            
-            <div className="relative z-10 max-w-2xl mx-auto space-y-4 md:space-y-6">
-              <h2 className="text-2xl sm:text-3xl font-black text-text-main">
-                Need engineering support on your project?
+      {/* Call to Action Banner */}
+      <section className="pb-8 md:pb-16 bg-background relative text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative rounded-2xl overflow-hidden py-10 px-6 sm:py-16 sm:px-12 md:px-16 text-center text-white shadow-sm">
+            <div
+              className="absolute inset-0 bg-white bg-cover bg-center bg-no-repeat"
+              style={{
+                backgroundImage: "url('/images/waterDrops.png')",
+              }}
+            />
+            <div className="relative z-10 max-w-2xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-extrabold leading-tight text-black mb-4">
+                Transforming Ideas Into Digital Success
               </h2>
-              <p className="text-text-desc text-sm leading-relaxed max-w-lg mx-auto">
-                Discuss API connections, high-performance database optimization, or payments architecture with our engineering squad.
+              <p className="text-[#454444] md:text-lg mb-8 leading-relaxed">
+                Whether you want to build a powerful web portal, deploy a scalable cloud app, or train your product teams, we are here to deliver success.
               </p>
-              
-              <div className="flex flex-wrap gap-4 justify-center pt-2">
-                <Link href="/support">
-                  <Button variant="primary" size="md">
-                    Schedule a Consultation
-                  </Button>
-                </Link>
-                <Link href="/support">
-                  <Button variant="outline" size="md">
-                    Explore Our Services
-                  </Button>
-                </Link>
-              </div>
+              <Button variant="primary" onClick={() => window.dispatchEvent(new CustomEvent('open-project-modal'))}>
+                Start your project
+              </Button>
             </div>
           </div>
         </div>

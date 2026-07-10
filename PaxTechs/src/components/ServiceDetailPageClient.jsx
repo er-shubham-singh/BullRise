@@ -554,10 +554,10 @@ export default function ServiceDetailPageClient() {
               </p>
             </div>
 
-            <div className="relative max-w-3xl mx-auto pl-12 lg:pl-0" ref={timelineRef}>
-              <div className="absolute left-5 -translate-x-1/2 top-0 bottom-0 w-[3px] bg-primary/10 rounded-full lg:left-1/2" />
+            <div className="relative max-w-3xl mx-auto lg:pl-0" ref={timelineRef}>
+              <div className="absolute left-5 -translate-x-1/2 top-0 bottom-0 w-[3px] bg-primary/10 rounded-full hidden lg:block lg:left-1/2" />
               <div 
-                className="absolute left-5 -translate-x-1/2 top-0 w-[3px] bg-primary rounded-full transition-all duration-300 ease-out lg:left-1/2" 
+                className="absolute left-5 -translate-x-1/2 top-0 w-[3px] bg-primary rounded-full transition-all duration-300 ease-out hidden lg:block lg:left-1/2" 
                 style={{ height: `${lineHeight}%` }}
               />
 
@@ -574,7 +574,7 @@ export default function ServiceDetailPageClient() {
                         isActive ? 'opacity-100' : 'opacity-40 translate-y-4'
                       }`}
                     >
-                      <div className="absolute left-5 -translate-x-1/2 top-6 lg:relative lg:left-auto lg:translate-x-0 lg:top-auto lg:order-2">
+                      <div className="absolute left-5 -translate-x-1/2 top-6 hidden lg:flex lg:relative lg:left-auto lg:translate-x-0 lg:top-auto lg:order-2">
                         <div 
                           className={`w-10 h-10 rounded-full border-4 bg-background z-20 flex items-center justify-center transition-all duration-300 ${
                             isActive ? 'border-primary shadow-lg shadow-primary/20 scale-110' : 'border-primary/20'
@@ -631,35 +631,26 @@ export default function ServiceDetailPageClient() {
         </section>
       )}
 
-      <section className="py-12 md:py-24 bg-background">
-        <div className="max-w-5xl mx-auto px-4 text-center">
-          <div className="bg-gradient-to-tr from-background-card via-background-card to-primary/5 rounded-3xl border border-border p-6 sm:p-10 md:p-16 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-            
+      {/* Call to Action Banner */}
+      <section className="pb-8 md:pb-16 bg-background relative text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative rounded-2xl overflow-hidden py-10 px-6 sm:py-16 sm:px-12 md:px-16 text-center text-white shadow-sm">
+            <div
+              className="absolute inset-0 bg-white bg-cover bg-center bg-no-repeat"
+              style={{
+                backgroundImage: "url('/images/waterDrops.png')",
+              }}
+            />
             <div className="relative z-10 max-w-2xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl font-black text-text-main mb-4">
-                Let's scope your custom architecture project
+              <h2 className="text-3xl md:text-4xl font-extrabold leading-tight text-black mb-4">
+                Transforming Ideas Into Digital Success
               </h2>
-              <p className="text-text-desc text-sm leading-relaxed mb-8">
-                Connect directly with our technical director to draw up your integration roadmap and discuss deployment guidelines.
+              <p className="text-[#454444] md:text-lg mb-8 leading-relaxed">
+                Whether you want to build a powerful web portal, deploy a scalable cloud app, or train your product teams, we are here to deliver success.
               </p>
-              
-              <div className="flex flex-wrap gap-4 justify-center">
-                <Button 
-                  variant="primary" 
-                  size="md"
-                  onClick={() => window.dispatchEvent(new CustomEvent('open-project-modal', { detail: { service: service.id } }))}
-                >
-                  Schedule a Roadmap Session
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-                
-                <Link href="/support">
-                  <Button variant="outline" size="md">
-                    Talk to Engineering
-                  </Button>
-                </Link>
-              </div>
+              <Button variant="primary" onClick={() => window.dispatchEvent(new CustomEvent('open-project-modal'))}>
+                Start your project
+              </Button>
             </div>
           </div>
         </div>

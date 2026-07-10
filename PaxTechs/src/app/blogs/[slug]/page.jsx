@@ -212,7 +212,7 @@ export default async function BlogDetailPage({ params }) {
 
       <Breadcrumbs />
 
-      <section className="relative pt-6 pb-10 md:pb-20">
+      <section className="relative pt-24 sm:pt-28 lg:pt-32 pb-10 md:pb-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           
           <Link 

@@ -18,10 +18,10 @@ export const Footer = () => {
         </div>
 
         {/* Links Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-8 pb-12 border-b border-white/10">
           
           {/* Column 1: Company */}
-          <div>
+          <div className="col-span-1 order-1">
             <h4 className="font-bold text-base uppercase tracking-wider mb-4 text-[#C6D7FD]">
               Company
             </h4>
@@ -33,20 +33,20 @@ export const Footer = () => {
           </div>
 
           {/* Column 2: Services */}
-          <div>
+          <div className="col-span-2 order-3 md:order-2">
             <h4 className="font-bold text-base uppercase tracking-wider mb-4 text-[#C6D7FD]">
               Services
             </h4>
-            <ul className="space-y-2.5 text-base text-white">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-base text-white">
               {siteConfig.services.map((service) => (
                 <li key={service.id}>
-                  <Link href={`/services/${service.id}`} className="hover:underline transition-all">
+                  <Link href={`/services/${service.id}`} className="hover:underline transition-all block">
                     {service.title}
                   </Link>
                 </li>
               ))}
-              <li className="pt-2 border-t border-white/10">
-                <Link href="/services" className="font-bold hover:underline transition-all text-[#C6D7FD]">
+              <li className="col-span-1 sm:col-span-2 pt-2 border-t border-white/10">
+                <Link href="/services" className="font-bold hover:underline transition-all text-[#C6D7FD] block">
                   View All Services →
                 </Link>
               </li>
@@ -54,7 +54,7 @@ export const Footer = () => {
           </div>
 
           {/* Column 3: Social */}
-          <div>
+          <div className="col-span-1 order-2 md:order-3">
             <h4 className="font-bold text-base uppercase tracking-wider mb-4 text-[#C6D7FD]">
               Social
             </h4>
@@ -66,7 +66,7 @@ export const Footer = () => {
           </div>
 
           {/* Column 4: Legal */}
-          <div>
+          <div className="col-span-1 order-4">
             <h4 className="font-bold text-base uppercase tracking-wider mb-4 text-[#C6D7FD]">
               Legal
             </h4>
