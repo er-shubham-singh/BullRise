@@ -11,6 +11,7 @@ import { Accordion } from '@/components/ui/Accordion';
 import { StartProjectTrigger } from '@/components/StartProjectTrigger';
 import api from '@/config/api';
 import { useAuth } from '@/context/AuthContext';
+import { Loader } from '@/components/ui/Loader';
 
 export default function Courses() {
   const { user } = useAuth() || {};
@@ -120,11 +121,11 @@ export default function Courses() {
           <span className="px-3 py-1 rounded-full text-xs font-bold bg-primary-light text-primary uppercase">
             Education & Academy
           </span>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-text-main mt-4 mb-6 leading-tight max-w-4xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-text-main mt-4 mb-6 leading-tight max-w-4xl mx-auto">
             Helping Businesses Grow Digitally & <br />
             Careers Grow <span className="text-primary">Professionally</span>
           </h1>
-          <p className="max-w-2xl mx-auto text-text-desc text-base sm:text-lg mb-8 leading-relaxed">
+          <p className="max-w-2xl mx-auto text-text-desc text-sm sm:text-base md:text-lg mb-8 leading-relaxed">
             Gain industry-relevant knowledge led by domain experts. We offer targeted professional courses and share valuable technology insights to keep you ahead of the digital curve.
           </p>
           <div className="flex justify-center gap-4">
@@ -204,21 +205,7 @@ export default function Courses() {
           {activeTab === "catalog" ? (
             <>
               {loading ? (
-                /* Skeleton Loading State */
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {[1, 2, 3].map((n) => (
-                    <div key={n} className="bg-background-card rounded-xl border border-border animate-pulse overflow-hidden">
-                      <div className="h-48 bg-border/40 w-full" />
-                      <div className="p-6 space-y-4">
-                        <div className="h-4 bg-border/40 rounded w-1/4" />
-                        <div className="h-6 bg-border/40 rounded w-3/4" />
-                        <div className="h-4 bg-border/40 rounded w-1/2" />
-                        <div className="h-4 bg-border/40 rounded w-2/3" />
-                        <div className="h-10 bg-border/40 rounded w-full pt-4" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <Loader />
               ) : error ? (
                 /* Error State */
                 <div className="flex flex-col items-center justify-center py-12 px-4 rounded-xl border border-dashed border-red-200 bg-red-50/5 text-center max-w-lg mx-auto">
@@ -380,21 +367,7 @@ export default function Courses() {
             /* activeTab === "my-courses" */
             <>
               {enrolledLoading ? (
-                /* Skeleton Loading State */
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {[1, 2, 3].map((n) => (
-                    <div key={n} className="bg-background-card rounded-xl border border-border animate-pulse overflow-hidden">
-                      <div className="h-48 bg-border/40 w-full" />
-                      <div className="p-6 space-y-4">
-                        <div className="h-4 bg-border/40 rounded w-1/4" />
-                        <div className="h-6 bg-border/40 rounded w-3/4" />
-                        <div className="h-4 bg-border/40 rounded w-1/2" />
-                        <div className="h-4 bg-border/40 rounded w-2/3" />
-                        <div className="h-10 bg-border/40 rounded w-full pt-4" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <Loader />
               ) : enrolledCourses.length === 0 ? (
                 /* Empty State */
                 <div className="text-center py-16 px-4 border border-dashed border-border rounded-xl bg-background-alt max-w-md mx-auto">
@@ -484,16 +457,16 @@ export default function Courses() {
       {/* Reusable Stats strip */}
       <section className="bg-background-alt py-16 border-y border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
             <div className="md:col-span-4">
-              <h2 className="text-3xl font-extrabold text-text-main leading-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-text-main leading-tight">
                 Trusted digital and<br />IT solutions
               </h2>
               <p className="mt-3 text-text-desc text-sm">
                 We deliver robust, high-performance systems that fuel growth, increase productivity, and secure operations worldwide.
               </p>
             </div>
-            <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
+            <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
               {siteConfig.stats.map((stat, idx) => (
                 <div key={idx} className="bg-background-card p-6 rounded-xl border border-border text-center shadow-sm">
                   <div className="text-3xl md:text-4xl font-extrabold text-primary mb-1">
@@ -591,21 +564,26 @@ export default function Courses() {
         </div>
       </section>
 
-      {/* 6. Call to Action */}
-      <section className="py-16 bg-background">
+      {/* 6. Call to Action Banner */}
+      <section className="pb-16 bg-background relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-2xl overflow-hidden glass-dark-effect py-16 px-8 md:px-16 text-center text-white shadow-2xl border border-white/10 bg-slate-950">
-            <div className="absolute top-[-20%] left-[-10%] w-60 h-60 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
-            <div className="absolute bottom-[-20%] right-[-10%] w-60 h-60 rounded-full bg-primary/30 blur-3xl pointer-events-none" />
-
+          <div className="relative rounded-2xl overflow-hidden py-12 px-6 md:py-16 md:px-16 text-center text-white">
+            <div
+              className="absolute inset-0 bg-white bg-cover bg-center bg-no-repeat"
+              style={{
+                backgroundImage: "url('/images/WaterDrops.png')",
+              }}
+            />
             <div className="relative z-10 max-w-2xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-extrabold leading-tight text-white mb-4">
+              <h2 className="text-3xl md:text-4xl font-extrabold leading-tight font-bold text-black mb-4">
                 Transforming Ideas Into Digital Success
               </h2>
-              <p className="text-white/80 text-base md:text-lg mb-8 leading-relaxed">
+              <p className="text-[#454444] md:text-lg mb-8 leading-relaxed">
                 Whether you want to build a powerful web portal, deploy a scalable cloud app, or train your product teams, we are here to deliver success.
               </p>
-              <StartProjectTrigger />
+              <Button variant="primary" onClick={() => window.dispatchEvent(new CustomEvent('open-project-modal'))}>
+                Start your project
+              </Button>
             </div>
           </div>
         </div>

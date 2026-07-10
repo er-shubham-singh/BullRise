@@ -26,6 +26,7 @@ import {
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import api from '@/config/api';
+import { Loader } from '@/components/ui/Loader';
 import { useAuth } from '@/context/AuthContext';
 
 export default function CourseDetails() {
@@ -187,8 +188,8 @@ export default function CourseDetails() {
   if (loading) {
     return (
       <div className="bg-background min-h-screen flex flex-col items-center justify-center p-6">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary mb-4"></div>
-        <p className="text-text-desc font-medium">Loading course details...</p>
+        <Loader />
+        <p className="text-text-desc font-medium mt-4">Loading course details...</p>
       </div>
     );
   }
@@ -577,6 +578,31 @@ export default function CourseDetails() {
 
         </div>
       </div>
+
+      {/* Call to Action Banner */}
+      <section className="pb-16 bg-background relative mt-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative rounded-2xl overflow-hidden py-12 px-6 md:py-16 md:px-16 text-center text-white">
+            <div
+              className="absolute inset-0 bg-white bg-cover bg-center bg-no-repeat"
+              style={{
+                backgroundImage: "url('/images/WaterDrops.png')",
+              }}
+            />
+            <div className="relative z-10 max-w-2xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-extrabold leading-tight font-bold text-black mb-4">
+                Transforming Ideas Into Digital Success
+              </h2>
+              <p className="text-[#454444] md:text-lg mb-8 leading-relaxed">
+                Whether you want to build a powerful web portal, deploy a scalable cloud app, or train your product teams, we are here to deliver success.
+              </p>
+              <Button variant="primary" onClick={() => window.dispatchEvent(new CustomEvent('open-project-modal'))}>
+                Start your project
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
 
     </div>
   );

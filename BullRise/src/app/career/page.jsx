@@ -107,11 +107,11 @@ export default function Career() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-4xl sm:text-5xl font-black text-text-main leading-tight mb-6">
+              <h1 className="text-3xl sm:text-5xl font-black text-text-main leading-tight mb-6">
                 Build Your Future<br />
                 With <span className="text-primary">Bullrise</span>
               </h1>
-              <p className="text-text-desc text-base sm:text-lg mb-8 leading-relaxed max-w-lg">
+              <p className="text-text-desc text-sm sm:text-base md:text-lg mb-8 leading-relaxed max-w-lg">
                 Join our team of creative developers, digital marketers, designers, and educators. 
                 We offer a remote-friendly workspace, rapid growth timelines, and high-performance engineering incentives.
               </p>
@@ -141,7 +141,7 @@ export default function Career() {
       {/* 2. Why Join Us Section */}
       <section className="py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div className="relative h-[300px] sm:h-[400px] rounded-2xl overflow-hidden shadow-lg border border-border order-2 md:order-1">
               <Image
                 src="/career-why.png"
@@ -151,12 +151,12 @@ export default function Career() {
               />
             </div>
             <div className="order-1 md:order-2">
-              <h2 className="text-3xl font-extrabold text-text-main mb-6 relative">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-text-main mb-6 relative">
                 Why Join Us<br />
                 Work With Innovation & Creativity
                 <span className="absolute bottom-[-8px] left-0 w-16 h-1 bg-primary rounded-full" />
               </h2>
-              <div className="space-y-4 text-text-desc text-base leading-relaxed">
+              <div className="space-y-4 text-text-desc text-sm sm:text-base leading-relaxed">
                 <p>
                   At Bullrise, we focus on digital experiences that stand out. We provide engineers, designers, and managers the operational autonomy they need to build cutting-edge solutions.
                 </p>
@@ -199,7 +199,7 @@ export default function Career() {
           </div>
 
           {/* Job Card Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {filteredJobs.length > 0 ? (
               filteredJobs.map((job) => (
                 <Card key={job.id} className="hover:-translate-y-1" padded={true}>
@@ -257,30 +257,25 @@ export default function Career() {
       </section>
 
       {/* 5. Start Project Banner */}
-      <section className="pb-10 bg-background relative">
+      <section className="pb-16 bg-background relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          <div className="relative rounded-2xl overflow-hidden py-16 px-8 md:px-16 text-center text-white ">
-
-  <div
-    className="absolute inset-0 bg-white bg-cover bg-center bg-no-repeat"
-    style={{
-      backgroundImage: "url('/images/WaterDrops.png')",
-    }}
-  />
+          <div className="relative rounded-2xl overflow-hidden py-12 px-6 md:py-16 md:px-16 text-center text-white">
+            <div
+              className="absolute inset-0 bg-white bg-cover bg-center bg-no-repeat"
+              style={{
+                backgroundImage: "url('/images/WaterDrops.png')",
+              }}
+            />
             <div className="relative z-10 max-w-2xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-extrabold leading-tight font-bold text-black mb-4">
+              <h2 className="text-3xl md:text-4xl font-extrabold leading-tight text-black mb-4">
                 Transforming Ideas Into Digital Success
               </h2>
               <p className="text-[#454444] md:text-lg mb-8 leading-relaxed">
                 Whether you want to build a powerful web portal, deploy a scalable cloud app, or train your product teams, we are here to deliver success.
               </p>
-              <Button variant='primary'>
-
-          Start your project
-
-                </Button>
-              
+              <Button variant="primary" onClick={() => window.dispatchEvent(new CustomEvent('open-project-modal'))}>
+                Start your project
+              </Button>
             </div>
           </div>
         </div>

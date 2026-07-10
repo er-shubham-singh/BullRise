@@ -97,16 +97,15 @@ export default function Home() {
 
   {/* Content */}
   <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-    <p className="text-4xl sm:text-5xl md:text-7xl font-[600] text-black">
+    <p className="text-3xl xs:text-4xl sm:text-5xl md:text-7xl font-[600] text-black leading-tight">
       Helping Businesses
       <br />
       Grow Digitally & Careers
       <br />
       Grow Professionally
-
     </p>
 
-    <p className="mt-8 max-w-[900px] mx-auto text-lg md:text-xl text-slate-600 leading-relaxed">
+    <p className="mt-8 max-w-[900px] mx-auto text-sm sm:text-base md:text-xl text-slate-600 leading-relaxed">
       Bullrise delivers innovative IT services and career-focused training programs designed to help
        businesses succeed and students build future-ready skills
     </p>
@@ -196,26 +195,26 @@ export default function Home() {
                   />
                 </div>
                 {/* Course Details */}
-                <div className="p-3 flex-grow flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-xl font-bold text-text-main">
-                      {course.title}
-                    </h3>
-                    <p className="text-sm text-text-desc mt-1 leading-relaxed line-clamp-3">
-                      {course.description}
-                    </p>
-                  </div>
-                  
-                  {/* Footer (Enroll Button & Price) */}
-                  <div className="flex items-center justify-between mt-2 pt-2 border-t border-border/50 ">
-                    <Button variant="outline" size="sm" className="font-semibold px-4 py-2 text-sm bg-white hover:bg-blue-50">
-                      Enroll Now
-                    </Button>
-                    <span className="text-lg font-bold text-text-main">
-                      {course.price}
-                    </span>
-                  </div>
-                </div>
+                <div className="p-5 md:p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <h3 className="text-xl font-bold text-text-main">
+                  {course.title}
+                </h3>
+                <p className="text-sm text-text-desc mt-1.5 leading-relaxed line-clamp-3">
+                  {course.description}
+                </p>
+              </div>
+              
+              {/* Footer (Enroll Button & Price) */}
+              <div className="flex items-center justify-between mt-4 pt-4 border-t border-border/50">
+                <Button variant="outline" className="font-semibold text-sm bg-white hover:bg-blue-50">
+                  Enroll Now
+                </Button>
+                <span className="text-lg font-bold text-text-main">
+                  {course.price}
+                </span>
+              </div>
+            </div>
               </div>
             ))}
           </div>
@@ -259,36 +258,36 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 md:gap-8">
             <div>
-              <div className="text-5xl md:text-6xl font-extrabold text-text-main mb-3">
+              <div className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-text-main mb-3">
                 <AnimatedCounter value="100+" />
               </div>
-              <div className="text-base md:text-lg font-semibold text-text-desc">
+              <div className="text-sm sm:text-base md:text-lg font-semibold text-text-desc">
                 Projects Delivered
               </div>
             </div>
             <div>
-              <div className="text-5xl md:text-6xl font-extrabold text-text-main mb-3">
+              <div className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-text-main mb-3">
                 <AnimatedCounter value="1000+" />
               </div>
-              <div className="text-base md:text-lg font-semibold text-text-desc">
+              <div className="text-sm sm:text-base md:text-lg font-semibold text-text-desc">
                 Students Trained
               </div>
             </div>
             <div>
-              <div className="text-5xl md:text-6xl font-extrabold text-text-main mb-3">
+              <div className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-text-main mb-3">
                 <AnimatedCounter value="25+" />
               </div>
-              <div className="text-base md:text-lg font-semibold text-text-desc">
+              <div className="text-sm sm:text-base md:text-lg font-semibold text-text-desc">
                 Professional Courses
               </div>
             </div>
             <div>
-              <div className="text-5xl md:text-6xl font-extrabold text-text-main mb-3">
+              <div className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-text-main mb-3">
                 <AnimatedCounter value="98%" />
               </div>
-              <div className="text-base md:text-lg font-semibold text-text-desc">
+              <div className="text-sm sm:text-base md:text-lg font-semibold text-text-desc">
                 Client Satisfaction
               </div>
             </div>
@@ -299,19 +298,19 @@ export default function Home() {
       {/* 3. Who We Are */}
       <section className="py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-18 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-black text-text-main mb-6 relative">
+              <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6 relative">
                 Who We Are
               </h2>
-              <div className="space-y-4 font-[600] text-black">
-                <p className='text-[19px]'>
-At Bullrise, we believe technology should create meaningful impact. We help businesses transform digitally through innovative IT services and empower future professionals with industry-focused training programs designed for real-world success.
+              <div className="space-y-4 text-text-desc">
+                <p className="text-base sm:text-lg leading-relaxed font-medium">
+                  At Bullrise, we believe technology should create meaningful impact. We help businesses transform digitally through innovative IT services and empower future professionals with industry-focused training programs designed for real-world success.
                 </p>
               </div>
-<Button variant="outline" className="bg-white hover:bg-blue-50 font-bold mt-5">
-  More about us
-</Button>
+              <Button variant="outline" className="bg-white hover:bg-blue-50 font-bold mt-5">
+                More about us
+              </Button>
             </div>
             <div className="relative h-[300px] sm:h-[400px] rounded-2xl overflow-hidden shadow-lg border border-border">
               <Image
@@ -348,7 +347,7 @@ At Bullrise, we believe technology should create meaningful impact. We help busi
           </div>
 
           {/* Testimonials Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {siteConfig.testimonials.map((test, idx) => (
               <div 
                 key={idx} 
@@ -404,7 +403,7 @@ At Bullrise, we believe technology should create meaningful impact. We help busi
       <section className="pb-16 bg-background relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="relative rounded-2xl overflow-hidden py-16 px-8 md:px-16 text-center text-white ">
+          <div className="relative rounded-2xl overflow-hidden py-12 px-6 md:py-16 md:px-16 text-center text-white">
 
   <div
     className="absolute inset-0 bg-white bg-cover bg-center bg-no-repeat"

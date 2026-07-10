@@ -50,16 +50,16 @@ export default function Support() {
       <section className="py-20 bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h1 className="text-4xl sm:text-5xl font-[900] text-text-main leading-tight tracking-tight mb-4">
+            <h1 className="text-3xl sm:text-5xl font-[900] text-text-main leading-tight tracking-tight mb-4">
               Contact Us
             </h1>
-            <p className="text-text-desc text-base sm:text-lg max-w-2xl mx-auto">
+            <p className="text-text-desc text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
               Have a question or project in mind? Fill out the form below and our team will get back to you as soon as possible.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6 bg-white dark:bg-background-card p-8 rounded-3xl border border-border/40 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <form onSubmit={handleSubmit} className="space-y-6 bg-white dark:bg-background-card p-6 sm:p-8 rounded-3xl border border-border/40 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
               {/* Name */}
               <div>
                 <label className="block text-sm font-bold text-text-main mb-2">Name</label>
@@ -160,15 +160,15 @@ export default function Support() {
       <section className="py-20 bg-background border-t border-border/40">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-text-main mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-text-main mb-4">
               Get in Touch
             </h2>
-            <p className="text-text-desc text-base max-w-2xl mx-auto">
+            <p className="text-text-desc text-sm sm:text-base max-w-2xl mx-auto">
               We're always ready to answer your questions and help you find the right solution for your business or career growth.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch mt-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-stretch mt-12">
             {/* Map Column */}
             <div className="relative rounded-3xl overflow-hidden shadow-sm border border-border h-[320px] md:h-[400px]">
               <iframe 
@@ -181,7 +181,7 @@ export default function Support() {
             </div>
 
             {/* Contact Details Column */}
-            <div className="bg-[#F1F8FF] dark:bg-[#111724] rounded-3xl p-8 flex flex-col justify-center space-y-6 shadow-sm border border-border/40">
+            <div className="bg-[#F1F8FF] dark:bg-[#111724] rounded-3xl p-6 sm:p-8 flex flex-col justify-center space-y-6 shadow-sm border border-border/40">
               {/* Email */}
               <div>
                 <div className="flex items-center gap-2 mb-1">

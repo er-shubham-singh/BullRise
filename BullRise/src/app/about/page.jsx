@@ -17,11 +17,11 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-12">
             <div className="md:col-span-7">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-[900] text-text-main leading-tight tracking-tight">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-[900] text-text-main leading-tight tracking-tight">
                 Building Future-Ready<br />Digital Experiences
               </h1>
             </div>
-            <div className="md:col-span-5 text-text-desc text-base sm:text-lg leading-relaxed pt-2">
+            <div className="md:col-span-5 text-text-desc text-sm sm:text-base md:text-lg leading-relaxed pt-2">
               At Bullrise, we believe technology should create meaningful impact. We help businesses transform digitally through innovative IT services and empower futures through skills and training.
             </div>
           </div>
@@ -43,45 +43,45 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end mb-16">
             <div className="md:col-span-6">
-              <h2 className="text-3xl md:text-4xl font-extrabold text-text-main leading-tight tracking-tight">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-text-main leading-tight tracking-tight">
                 Trusted digital and<br />IT solutions
               </h2>
             </div>
-            <div className="md:col-span-6 text-text-desc text-base sm:text-lg leading-relaxed ">
+            <div className="md:col-span-6 text-text-desc text-sm sm:text-base md:text-lg leading-relaxed">
               We get involved in each project to offer useful, modern technology adapted to what you really need.
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 md:gap-8">
             <div>
-              <div className="text-5xl md:text-6xl font-extrabold text-text-main mb-3">
+              <div className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-text-main mb-3">
                 <AnimatedCounter value="100+" />
               </div>
-              <div className="text-base md:text-lg font-semibold text-text-desc">
+              <div className="text-sm sm:text-base md:text-lg font-semibold text-text-desc">
                 Projects Delivered
               </div>
             </div>
             <div>
-              <div className="text-5xl md:text-6xl font-extrabold text-text-main mb-3">
+              <div className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-text-main mb-3">
                 <AnimatedCounter value="1000+" />
               </div>
-              <div className="text-base md:text-lg font-semibold text-text-desc">
+              <div className="text-sm sm:text-base md:text-lg font-semibold text-text-desc">
                 Students Trained
               </div>
             </div>
             <div>
-              <div className="text-5xl md:text-6xl font-extrabold text-text-main mb-3">
+              <div className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-text-main mb-3">
                 <AnimatedCounter value="25+" />
               </div>
-              <div className="text-base md:text-lg font-semibold text-text-desc">
+              <div className="text-sm sm:text-base md:text-lg font-semibold text-text-desc">
                 Professional Courses
               </div>
             </div>
             <div>
-              <div className="text-5xl md:text-6xl font-extrabold text-text-main mb-3">
+              <div className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-text-main mb-3">
                 <AnimatedCounter value="98%" />
               </div>
-              <div className="text-base md:text-lg font-semibold text-text-desc">
+              <div className="text-sm sm:text-base md:text-lg font-semibold text-text-desc">
                 Client Satisfaction
               </div>
             </div>
@@ -92,13 +92,13 @@ export default function About() {
       {/* 3. Who We Are Section */}
       <section className="py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-18 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
             <div>
               <h2 className="text-3xl md:text-4xl font-bold text-text-main mb-6">
                 Who We Are
               </h2>
-              <div className="space-y-4 font-[600] text-[#202020]">
-                <p className="text-[19px] leading-relaxed">
+              <div className="space-y-4 text-text-desc">
+                <p className="text-base sm:text-lg md:text-[19px] leading-relaxed font-medium">
                   At Bullrise, we believe technology should create meaningful impact. We help businesses transform digitally through innovative IT services and empower future professionals with industry-focused training programs designed for real-world success.
                 </p>
               </div>
@@ -118,10 +118,10 @@ export default function About() {
       {/* 4. Our Mission Section */}
       <section className="py-20 bg-[#F1F8FF] dark:bg-[#111724]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-text-main mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-text-main mb-4">
             Our Mission
           </h2>
-          <p className="text-text-desc text-base sm:text-lg max-w-3xl mx-auto mb-12 leading-relaxed">
+          <p className="text-text-desc text-sm sm:text-base md:text-lg max-w-3xl mx-auto mb-12 leading-relaxed">
             At Bullrise, we believe technology should create meaningful impact. We help businesses transform digitally through innovative IT services and empower futures through skills and training.
           </p>
           <div className="relative w-full h-[250px] sm:h-[400px] rounded-[24px] overflow-hidden shadow-lg border border-border">
@@ -142,7 +142,7 @@ export default function About() {
             Meet the Creative Minds Behind <span className="text-primary">Bullrise</span>
           </h2>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {siteConfig.team.map((member, idx) => (
               <div 
                 key={idx} 
@@ -223,7 +223,7 @@ export default function About() {
       {/* 8. Call to Action Banner */}
       <section className="pb-16 bg-background relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-2xl overflow-hidden py-16 px-8 md:px-16 text-center text-white shadow-sm">
+          <div className="relative rounded-2xl overflow-hidden py-12 px-6 md:py-16 md:px-16 text-center text-white shadow-sm">
             <div
               className="absolute inset-0 bg-white bg-cover bg-center bg-no-repeat"
               style={{
